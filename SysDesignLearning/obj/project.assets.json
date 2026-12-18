@@ -88,11 +88,11 @@
   "project": {
     "version": "1.0.0",
     "restore": {
-      "projectUniqueName": "/Users/madhusudanbhandari/Desktop/c#/c-sharp/SysDesign/SysDesignLearning/SysDesignLearning.csproj",
+      "projectUniqueName": "/Users/madhusudanbhandari/Desktop/mvc/newProject/SysDesignLearning/SysDesignLearning.csproj",
       "projectName": "SysDesignLearning",
-      "projectPath": "/Users/madhusudanbhandari/Desktop/c#/c-sharp/SysDesign/SysDesignLearning/SysDesignLearning.csproj",
+      "projectPath": "/Users/madhusudanbhandari/Desktop/mvc/newProject/SysDesignLearning/SysDesignLearning.csproj",
       "packagesPath": "/Users/madhusudanbhandari/.nuget/packages/",
-      "outputPath": "/Users/madhusudanbhandari/Desktop/c#/c-sharp/SysDesign/SysDesignLearning/obj/",
+      "outputPath": "/Users/madhusudanbhandari/Desktop/mvc/newProject/SysDesignLearning/obj/",
       "projectStyle": "PackageReference",
       "configFilePaths": [
         "/Users/madhusudanbhandari/.nuget/NuGet/NuGet.Config"
