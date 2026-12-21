@@ -186,3 +186,4 @@
 /Users/madhusudanbhandari/Desktop/mvc/newProject/InventoryManagement.web/obj/Debug/net10.0/InventoryManagement.web.pdb
 /Users/madhusudanbhandari/Desktop/mvc/newProject/InventoryManagement.web/obj/Debug/net10.0/InventoryManagement.web.genruntimeconfig.cache
 /Users/madhusudanbhandari/Desktop/mvc/newProject/InventoryManagement.web/obj/Debug/net10.0/ref/InventoryManagement.web.dll
+/Users/madhusudanbhandari/Desktop/mvc/newProject/InventoryManagement.web/obj/Debug/net10.0/InventoryManagement.web.sourcelink.json

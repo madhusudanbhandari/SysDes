@@ -1,4 +1,3 @@
-
 using InventoryManagement.web.Data;
 using InventoryManagement.web.Models;
 using Microsoft.AspNetCore.Authentication;
