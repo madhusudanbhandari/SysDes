@@ -13,6 +13,8 @@ public class ApplicationDbContext : DbContext
     }
 
     public DbSet<User> Users{get;set;}
+    public DbSet<Product> Products{get;set;}
+    public DbSet<Category> Categories{get;set;}
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
@@ -21,5 +23,11 @@ public class ApplicationDbContext : DbContext
         modelBuilder.Entity<User>()
             .HasIndex(u=>u.Email)
             .IsUnique();
+        
+        modelBuilder.Entity<Product>()
+            .HasOne(p=>p.Category)
+            .WithMany()
+            .HasForeignKey(p=>p.CategoryId)
+            .OnDelete(DeleteBehavior.Restrict);
     }
 }

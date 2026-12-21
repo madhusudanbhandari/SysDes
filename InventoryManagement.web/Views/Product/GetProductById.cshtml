@@ -1,0 +1,89 @@
+@model InventoryManagement.web.Models.Product
+
+@{
+    ViewData["Title"] = "Product Details";
+}
+
+<div class="container mt-5" style="max-width: 700px;">
+
+    <h2 class="mb-4">Product Details</h2>
+
+    <div class="card shadow-sm">
+
+        <div class="card-header">
+            <h5 class="mb-0">@Model.Name</h5>
+        </div>
+
+        <div class="card-body">
+
+            <div class="row mb-3">
+                <div class="col-sm-4 fw-bold">
+                    Product ID
+                </div>
+                <div class="col-sm-8">
+                    @Model.Id
+                </div>
+            </div>
+
+            <hr />
+
+            <div class="row mb-3">
+                <div class="col-sm-4 fw-bold">
+                    Product Name
+                </div>
+                <div class="col-sm-8">
+                    @Model.Name
+                </div>
+            </div>
+
+            <hr />
+
+            <div class="row mb-3">
+                <div class="col-sm-4 fw-bold">
+                    Category
+                </div>
+                <div class="col-sm-8">
+                    @(Model.Category?.Name ?? "No category")
+                </div>
+            </div>
+
+            <hr />
+
+            <div class="row mb-3">
+                <div class="col-sm-4 fw-bold">
+                    Price
+                </div>
+                <div class="col-sm-8">
+                    @Model.Price.ToString("N2")
+                </div>
+            </div>
+
+            <hr />
+
+            <div class="row mb-3">
+                <div class="col-sm-4 fw-bold">
+                    Company
+                </div>
+                <div class="col-sm-8">
+                    @Model.Company
+                </div>
+            </div>
+
+        </div>
+
+        <div class="card-footer">
+            <a asp-controller="Product"
+               asp-action="AddProduct"
+               class="btn btn-primary">
+                Add Another Product
+            </a>
+
+            <a asp-controller="Home"
+               asp-action="Index"
+               class="btn btn-secondary">
+                Back to Home
+            </a>
+        </div>
+
+    </div>
+</div>
