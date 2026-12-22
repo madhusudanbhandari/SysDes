@@ -14,6 +14,14 @@
         </a>
     </div>
 
+    @if (TempData["Error"] != null)
+{
+    <div class="alert alert-danger">
+        @TempData["Error"]
+    </div>
+}
+
+
     @if (TempData["Success"] != null)
     {
         <div class="alert alert-success">
@@ -29,7 +37,8 @@
                 <th>Category</th>
                 <th>Company</th>
                 <th>Price</th>
-                <th>Actions</th>
+                <th>Stock Quantity</th>
+                <th> Transaction time</th>
             </tr>
         </thead>
 
@@ -42,6 +51,9 @@
                     <td>@product.Category?.Name</td>
                     <td>@product.Company</td>
                     <td>@product.Price.ToString("N2")</td>
+                    <td>@product.StockQuantity</td>
+                    <td>@product.TransactionTime</td>
+
 
                     <td>
                         <a asp-action="GetProductById"
@@ -54,6 +66,12 @@
                            asp-route-id="@product.Id"
                            class="btn btn-warning btn-sm">
                             Edit
+                        </a>
+                        <a asp-controller="Transaction"
+                        asp-action="ViewTransactionHistory"
+                        asp-route-productId="@product.Id"
+                        class="btn btn-info btn-sm">
+                            Transaction History
                         </a>
 
                         <form asp-action="DeleteProduct"
@@ -68,6 +86,39 @@
                                 Delete
                             </button>
                         </form>
+
+
+<td>
+    <form asp-action="UpdateStock" method="post">
+
+        @Html.AntiForgeryToken()
+
+        <input type="hidden"
+               name="productId"
+               value="@product.Id" />
+
+        <input type="number"
+               name="qty"
+               min="1"
+               required
+               class="form-control mb-2"
+               placeholder="Quantity" />
+
+        <select name="operation"
+                class="form-select mb-2">
+
+            <option value="Buy">Stock In</option>
+            <option value="Sell">Stock Out</option>
+
+        </select>
+
+        <button type="submit"
+                class="btn btn-success btn-sm">
+            Update Stock
+        </button>
+
+    </form>
+</td>
                     </td>
                 </tr>
             }

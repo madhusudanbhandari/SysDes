@@ -1,4 +1,6 @@
+using System.Security.Cryptography.X509Certificates;
 using InventoryManagement.web.Data;
+using InventoryManagement.web.Migrations;
 using InventoryManagement.web.Models;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
@@ -25,6 +27,8 @@ public class ProductController : Controller
 
     [Authorize]
     [HttpPost]
+    [ValidateAntiForgeryToken]
+
     public async Task<IActionResult> AddCategory(Category category)
     {
 
@@ -50,6 +54,7 @@ public class ProductController : Controller
 
     [HttpGet]
     [Authorize]
+
     public async Task<IActionResult> GetAllCategories()
     {
         var categories=await _context.Categories.ToListAsync();
@@ -67,14 +72,21 @@ public class ProductController : Controller
 
     [HttpPost]
     [Authorize]
+    [ValidateAntiForgeryToken]
+
     public async Task<IActionResult> UpdateCategory(int catId,Category model)
     {
+        if (!ModelState.IsValid)
+        {
+            return View(model);
+        }
         var category=await _context.Categories.FirstOrDefaultAsync(c=>c.Id==catId);
 
         if (category == null)
         {
             return NotFound();
         }
+
 
         category.Name=model.Name;
         
@@ -121,6 +133,8 @@ public class ProductController : Controller
 
     [Authorize]
     [HttpPost]
+    [ValidateAntiForgeryToken]
+
     public async Task<IActionResult> AddProduct([Bind("Name,CategoryId,Price,Company")]Product model)
     {
         if (!ModelState.IsValid)
@@ -199,9 +213,7 @@ public class ProductController : Controller
         return View(product);
     }
 
-    [HttpPost]
-    [Authorize]
-    [HttpPost]
+[HttpPost]
 [Authorize]
 [ValidateAntiForgeryToken]
 public async Task<IActionResult> UpdateProduct(int id, Product model)
@@ -265,6 +277,73 @@ public async Task<IActionResult> UpdateProduct(int id, Product model)
 
         return RedirectToAction(nameof(GetAllProducts));
     }
+
+    [HttpPost]
+    [Authorize]
+    [ValidateAntiForgeryToken]
+    public async Task<IActionResult> UpdateStock(int productId, int qty,string operation)
+    {
+        var product=await _context.Products.FirstOrDefaultAsync(p=>p.Id==productId);
+        if (product == null)
+        {
+            return NotFound();
+        }
+
+        TransactionType type;
+        if (qty <= 0)
+        {
+            TempData["Error"]="Quantity cannot be 0 or less";
+            return RedirectToAction(nameof(GetAllProducts));
+        }
+
+        if (operation == "Sell")
+        {
+            if (qty > product.StockQuantity)
+            {   
+                product.TransactionTime=DateTime.UtcNow;
+                TempData["Error"]="Cannot sell more then available";
+                return RedirectToAction(nameof(GetAllProducts));
+            }
+            product.StockQuantity-=qty;
+            product.TotalSales-=qty;
+            type=TransactionType.Sale;
+
+        }else if (operation == "Buy")
+        {
+            type=TransactionType.Purchase;
+            product.TotalPurchase+=qty;
+            product.TransactionTime=DateTime.UtcNow;
+            product.StockQuantity+=qty;
+        }
+        else
+        {
+            TempData["Error"]="Invalid operation";
+            return RedirectToAction(nameof(GetAllProducts));
+        }
+
+        var transaction = new Transaction
+            {
+                ProductId = productId,
+                Type = type,
+                Quantity = qty,
+                UnitPrice = product.Price,
+                TotalAmount = qty * product.Price,
+                TransactionDate = DateTime.UtcNow
+            };
+
+
+        await _context.Transactions.AddAsync(transaction);
+
+        await _context.SaveChangesAsync();
+
+        
+        TempData["Success"]=" Stock and Transaction updated successfully";
+
+        return RedirectToActionPermanent(nameof(GetAllProducts));
+
+        
+    }
+
     private async Task LoadCategories(int? selectedCategoryId=null)
     {
         var categories=await _context.Categories

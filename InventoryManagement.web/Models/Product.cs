@@ -14,6 +14,12 @@ public class Product
     [Required]
     [StringLength(100)]
     public string Company{get;set;}=string.Empty;
+    [Required]
+    public int TotalSales{get;set;}
+    public int TotalPurchase{get;set;}
+
+    public DateTime TransactionTime{get;set;}
+    public int StockQuantity{get;set;}
     public int CategoryId{get;set;}
     public Category? Category{get;set;}
 }
