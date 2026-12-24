@@ -57,7 +57,8 @@ public class AccountController : Controller
         var user = new User
         {
             Name = model.Name.Trim(),
-            Email = email
+            Email = email,
+            Role=model.UserRole
         };
 
         user.Password = _passwordHasher.HashPassword(

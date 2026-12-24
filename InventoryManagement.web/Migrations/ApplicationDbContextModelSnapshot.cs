@@ -51,9 +51,6 @@ namespace InventoryManagement.web.Migrations
                     b.Property<int>("CategoryId")
                         .HasColumnType("integer");
 
-                    b.Property<int?>("CategoryId1")
-                        .HasColumnType("integer");
-
                     b.Property<string>("Company")
                         .IsRequired()
                         .HasMaxLength(100)
@@ -63,6 +60,9 @@ namespace InventoryManagement.web.Migrations
                         .IsRequired()
                         .HasMaxLength(100)
                         .HasColumnType("character varying(100)");
+
+                    b.Property<int?>("OwnerId")
+                        .HasColumnType("integer");
 
                     b.Property<decimal>("Price")
                         .HasColumnType("numeric");
@@ -83,9 +83,40 @@ namespace InventoryManagement.web.Migrations
 
                     b.HasIndex("CategoryId");
 
-                    b.HasIndex("CategoryId1");
+                    b.HasIndex("OwnerId");
 
                     b.ToTable("Products");
+                });
+
+            modelBuilder.Entity("InventoryManagement.web.Models.Purchase", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+
+                    b.Property<int>("CustmerId")
+                        .HasColumnType("integer");
+
+                    b.Property<string>("ProductName")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<DateTime>("PurchaseDate")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<int>("Quantity")
+                        .HasColumnType("integer");
+
+                    b.Property<decimal>("TotalAmount")
+                        .HasColumnType("numeric");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("CustmerId");
+
+                    b.ToTable("Purchases");
                 });
 
             modelBuilder.Entity("InventoryManagement.web.Models.Transaction", b =>
@@ -141,6 +172,11 @@ namespace InventoryManagement.web.Migrations
                         .IsRequired()
                         .HasColumnType("text");
 
+                    b.Property<int>("Role")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer")
+                        .HasDefaultValue(2);
+
                     b.HasKey("Id");
 
                     b.HasIndex("Email")
@@ -152,16 +188,30 @@ namespace InventoryManagement.web.Migrations
             modelBuilder.Entity("InventoryManagement.web.Models.Product", b =>
                 {
                     b.HasOne("InventoryManagement.web.Models.Category", "Category")
-                        .WithMany()
+                        .WithMany("Products")
                         .HasForeignKey("CategoryId")
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
-                    b.HasOne("InventoryManagement.web.Models.Category", null)
+                    b.HasOne("InventoryManagement.web.Models.User", "Owner")
                         .WithMany("Products")
-                        .HasForeignKey("CategoryId1");
+                        .HasForeignKey("OwnerId")
+                        .OnDelete(DeleteBehavior.Restrict);
 
                     b.Navigation("Category");
+
+                    b.Navigation("Owner");
+                });
+
+            modelBuilder.Entity("InventoryManagement.web.Models.Purchase", b =>
+                {
+                    b.HasOne("InventoryManagement.web.Models.User", "Customer")
+                        .WithMany("Purchases")
+                        .HasForeignKey("CustmerId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("Customer");
                 });
 
             modelBuilder.Entity("InventoryManagement.web.Models.Transaction", b =>
@@ -178,6 +228,13 @@ namespace InventoryManagement.web.Migrations
             modelBuilder.Entity("InventoryManagement.web.Models.Category", b =>
                 {
                     b.Navigation("Products");
+                });
+
+            modelBuilder.Entity("InventoryManagement.web.Models.User", b =>
+                {
+                    b.Navigation("Products");
+
+                    b.Navigation("Purchases");
                 });
 #pragma warning restore 612, 618
         }

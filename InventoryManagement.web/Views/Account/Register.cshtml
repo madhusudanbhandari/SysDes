@@ -48,6 +48,14 @@
                   class="text-danger"></span>
         </div>
 
+        <div class="mb-3">
+            <label asp-for="UserRole" class="form-label"></label>
+            <input asp-for="UserRole" class="form-control"
+                   placeholder="Enter your role" />
+            <span asp-validation-for="UserRole"
+                  class="text-danger"></span>
+        </div>
+
         <button type="submit" class="btn btn-primary w-100">
             Register
         </button>

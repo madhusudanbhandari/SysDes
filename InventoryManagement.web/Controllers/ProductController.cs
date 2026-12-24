@@ -6,8 +6,10 @@ using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.EntityFrameworkCore;
+using System.Security.Claims;
 
 namespace InventoryManagement.web.Controllers;
+
 
 public class ProductController : Controller
 {
@@ -17,15 +19,25 @@ public class ProductController : Controller
         _context=context;
     }
 
+    private bool IsProductOwner(Product product)
+    {
+        var userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
+
+        return int.TryParse(userId, out var currentUserId)
+            && product.OwnerId == currentUserId;
+    }
+
+   
+
     
-    [Authorize]
+    [Authorize(Roles="Owner")]
     [HttpGet]
     public IActionResult AddCategory()
     {
         return View();
     }
 
-    [Authorize]
+    [Authorize(Roles="Owner")]
     [HttpPost]
     [ValidateAntiForgeryToken]
 
@@ -71,7 +83,7 @@ public class ProductController : Controller
 
 
     [HttpPost]
-    [Authorize]
+    [Authorize(Roles="Owner")]
     [ValidateAntiForgeryToken]
 
     public async Task<IActionResult> UpdateCategory(int catId,Category model)
@@ -86,7 +98,7 @@ public class ProductController : Controller
         {
             return NotFound();
         }
-
+        
 
         category.Name=model.Name;
         
@@ -96,7 +108,7 @@ public class ProductController : Controller
     }
 
     [HttpPost]
-    [Authorize]
+    [Authorize(Roles="Owner")]
     [ValidateAntiForgeryToken]
     public async Task<IActionResult> DeleteCategory(int id)
     {
@@ -124,14 +136,14 @@ public class ProductController : Controller
     }
 
     [HttpGet]
-    [Authorize]
+    [Authorize(Roles="Owner")]
     public async Task<IActionResult> AddProduct()
     {
         await LoadCategories();
         return View();
     }
 
-    [Authorize]
+    [Authorize(Roles="Owner")]
     [HttpPost]
     [ValidateAntiForgeryToken]
 
@@ -153,12 +165,21 @@ public class ProductController : Controller
             return View(model);
         }
 
+        var userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
+
+        if (!int.TryParse(userId, out var currentUserId))
+        {
+            return Forbid();
+        }
+
+
         var product=new Product
         {
             Name=model.Name,
             CategoryId=model.CategoryId,
             Price=model.Price,
-            Company=model.Company
+            Company=model.Company,
+            OwnerId=currentUserId
         };
 
         _context.Products.Add(product);
@@ -195,7 +216,7 @@ public class ProductController : Controller
         return View(product);
     }
 
-    [Authorize]
+    [Authorize(Roles="Owner")]
     [HttpGet]
     public async Task<IActionResult> UpdateProduct(int id)
     {
@@ -214,7 +235,7 @@ public class ProductController : Controller
     }
 
 [HttpPost]
-[Authorize]
+[Authorize(Roles="Owner")]
 [ValidateAntiForgeryToken]
 public async Task<IActionResult> UpdateProduct(int id, Product model)
 {
@@ -246,6 +267,11 @@ public async Task<IActionResult> UpdateProduct(int id, Product model)
         return View(model);
     }
 
+        if (!IsProductOwner(product))
+        {
+            return Forbid();
+        }
+
     product.Name = model.Name;
     product.CategoryId = model.CategoryId;
     product.Company = model.Company;
@@ -258,7 +284,7 @@ public async Task<IActionResult> UpdateProduct(int id, Product model)
     return RedirectToAction(nameof(GetAllProducts));
 }
 
-    [Authorize]
+    [Authorize(Roles="Owner")]
     [HttpPost]
     [ValidateAntiForgeryToken]
     public async Task<IActionResult> DeleteProduct(int id)
@@ -270,6 +296,11 @@ public async Task<IActionResult> UpdateProduct(int id, Product model)
             return NotFound();
         }
 
+        if (!IsProductOwner(product))
+        {
+            return Forbid();
+        }
+
          _context.Remove(product);
         await _context.SaveChangesAsync();
 
@@ -279,7 +310,7 @@ public async Task<IActionResult> UpdateProduct(int id, Product model)
     }
 
     [HttpPost]
-    [Authorize]
+    [Authorize(Roles="Owner")]
     [ValidateAntiForgeryToken]
     public async Task<IActionResult> UpdateStock(int productId, int qty,string operation)
     {
@@ -287,6 +318,10 @@ public async Task<IActionResult> UpdateProduct(int id, Product model)
         if (product == null)
         {
             return NotFound();
+        }
+        if (!IsProductOwner(product))
+        {
+            return Forbid();
         }
 
         TransactionType type;
@@ -331,6 +366,7 @@ public async Task<IActionResult> UpdateProduct(int id, Product model)
                 TransactionDate = DateTime.UtcNow
             };
 
+        
 
         await _context.Transactions.AddAsync(transaction);
 
