@@ -16,6 +16,7 @@ public class ApplicationDbContext : DbContext
     public DbSet<Product> Products{get;set;}
     public DbSet<Category> Categories{get;set;}
     public DbSet<Transaction> Transactions{get;set;}
+    public DbSet<Purchase> Purchases{get;set;}
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
@@ -27,8 +28,24 @@ public class ApplicationDbContext : DbContext
         
         modelBuilder.Entity<Product>()
             .HasOne(p=>p.Category)
-            .WithMany()
+            .WithMany(c=>c.Products)
             .HasForeignKey(p=>p.CategoryId)
             .OnDelete(DeleteBehavior.Restrict);
+
+        modelBuilder.Entity<Product>()
+            .HasOne(p=>p.Owner)
+            .WithMany(u=>u.Products)
+            .HasForeignKey(p=>p.OwnerId)
+            .OnDelete(DeleteBehavior.Restrict);
+        
+        modelBuilder.Entity<Purchase>()
+            .HasOne(p=>p.Customer)
+            .WithMany(u=>u.Purchases)
+            .HasForeignKey(p=>p.CustmerId)
+            .OnDelete(DeleteBehavior.Restrict);
+
+        modelBuilder.Entity<User>()
+        .Property(u => u.Role)
+        .HasDefaultValue(UserRole.Customer);
     }
 }
