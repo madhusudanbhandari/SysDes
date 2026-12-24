@@ -1,0 +1,96 @@
+
+@model InventoryManagement.web.Models.Product
+
+@{
+    ViewData["Title"] = "Product Details";
+}
+
+<div class="container mt-5" style="max-width: 700px;">
+
+    <h2 class="mb-4">Product Details</h2>
+
+    <div class="card shadow-sm">
+
+        <div class="card-header">
+            <h5 class="mb-0">@Model.Name</h5>
+        </div>
+
+        <div class="card-body">
+
+            <div class="row mb-3">
+                <div class="col-sm-4 fw-bold">Product Name</div>
+                <div class="col-sm-8">@Model.Name</div>
+            </div>
+
+            <hr />
+
+            <div class="row mb-3">
+                <div class="col-sm-4 fw-bold">Category</div>
+                <div class="col-sm-8">
+                    @(Model.Category?.Name ?? "No category")
+                </div>
+            </div>
+
+            <hr />
+
+            <div class="row mb-3">
+                <div class="col-sm-4 fw-bold">Company</div>
+                <div class="col-sm-8">@Model.Company</div>
+            </div>
+
+            <hr />
+
+            <div class="row mb-3">
+                <div class="col-sm-4 fw-bold">Price</div>
+                <div class="col-sm-8">
+                    @Model.Price.ToString("N2")
+                </div>
+            </div>
+
+            <hr />
+
+            <div class="row mb-3">
+                <div class="col-sm-4 fw-bold">Availability</div>
+                <div class="col-sm-8">
+                    @if (Model.StockQuantity > 0)
+                    {
+                        <span class="text-success">
+                            In Stock (@Model.StockQuantity)
+                        </span>
+                    }
+                    else
+                    {
+                        <span class="text-danger">
+                            Out of Stock
+                        </span>
+                    }
+                </div>
+            </div>
+
+        </div>
+
+        <div class="card-footer">
+
+            @if (Model.StockQuantity > 0)
+            {
+                <button class="btn btn-primary" disabled>
+                    Buy Now 
+                </button>
+            }
+            else
+            {
+                <button class="btn btn-secondary" disabled>
+                    Out of Stock
+                </button>
+            }
+
+            <a asp-controller="Customer"
+               asp-action="GetAllProducts"
+               class="btn btn-secondary">
+                Back to Products
+            </a>
+
+        </div>
+
+    </div>
+</div>

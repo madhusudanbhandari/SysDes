@@ -1,3 +1,4 @@
+
 @model InventoryManagement.web.Models.Product
 
 @{
@@ -17,31 +18,21 @@
         <div class="card-body">
 
             <div class="row mb-3">
-                <div class="col-sm-4 fw-bold">
-                    Product ID
-                </div>
-                <div class="col-sm-8">
-                    @Model.Id
-                </div>
+                <div class="col-sm-4 fw-bold">Product ID</div>
+                <div class="col-sm-8">@Model.Id</div>
             </div>
 
             <hr />
 
             <div class="row mb-3">
-                <div class="col-sm-4 fw-bold">
-                    Product Name
-                </div>
-                <div class="col-sm-8">
-                    @Model.Name
-                </div>
+                <div class="col-sm-4 fw-bold">Product Name</div>
+                <div class="col-sm-8">@Model.Name</div>
             </div>
 
             <hr />
 
             <div class="row mb-3">
-                <div class="col-sm-4 fw-bold">
-                    Category
-                </div>
+                <div class="col-sm-4 fw-bold">Category</div>
                 <div class="col-sm-8">
                     @(Model.Category?.Name ?? "No category")
                 </div>
@@ -50,39 +41,40 @@
             <hr />
 
             <div class="row mb-3">
-                <div class="col-sm-4 fw-bold">
-                    Price
-                </div>
-                <div class="col-sm-8">
-                    @Model.Price.ToString("N2")
-                </div>
+                <div class="col-sm-4 fw-bold">Price</div>
+                <div class="col-sm-8">@Model.Price.ToString("N2")</div>
             </div>
 
             <hr />
 
             <div class="row mb-3">
-                <div class="col-sm-4 fw-bold">
-                    Company
-                </div>
-                <div class="col-sm-8">
-                    @Model.Company
-                </div>
+                <div class="col-sm-4 fw-bold">Company</div>
+                <div class="col-sm-8">@Model.Company</div>
+            </div>
+
+            <hr />
+
+            <div class="row mb-3">
+                <div class="col-sm-4 fw-bold">Available Stock</div>
+                <div class="col-sm-8">@Model.StockQuantity</div>
             </div>
 
         </div>
 
         <div class="card-footer">
-            <a asp-controller="Product"
+
+            <a asp-controller="Owner"
                asp-action="AddProduct"
                class="btn btn-primary">
                 Add Another Product
             </a>
 
-            <a asp-controller="Home"
-               asp-action="Index"
+            <a asp-controller="Owner"
+               asp-action="GetAllProducts"
                class="btn btn-secondary">
-                Back to Home
+                Back to Products
             </a>
+
         </div>
 
     </div>

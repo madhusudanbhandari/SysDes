@@ -8,7 +8,8 @@
 <div class="container mt-5" style="max-width: 600px;">
     <h2 class="mb-4">Update Category</h2>
 
-    <form asp-action="UpdateCategory"
+    <form asp-controller="Owner"
+          asp-action="UpdateCategory"
           asp-route-id="@Model.Id"
           method="post">
 
@@ -30,7 +31,8 @@
             Save Changes
         </button>
 
-        <a asp-action="GetAllCategories"
+        <a asp-controller="Owner"
+           asp-action="GetAllCategories"
            class="btn btn-secondary">
             Cancel
         </a>

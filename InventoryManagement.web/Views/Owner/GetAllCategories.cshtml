@@ -8,7 +8,10 @@
 <div class="container mt-4">
     <div class="d-flex justify-content-between align-items-center mb-3">
         <h2>All Categories</h2>
-        <a asp-action="AddCategory" class="btn btn-primary">
+
+        <a asp-controller="Owner"
+           asp-action="AddCategory"
+           class="btn btn-primary">
             Add Category
         </a>
     </div>
@@ -43,16 +46,19 @@
                     <td>@category.Id</td>
                     <td>@category.Name</td>
                     <td>
-                        <a asp-action="UpdateCategory"
+                        <a asp-controller="Owner"
+                           asp-action="UpdateCategory"
                            asp-route-id="@category.Id"
                            class="btn btn-warning btn-sm">
                             Edit
                         </a>
 
-                        <form asp-action="DeleteCategory"
+                        <form asp-controller="Owner"
+                              asp-action="DeleteCategory"
                               asp-route-id="@category.Id"
                               method="post"
                               class="d-inline">
+
                             @Html.AntiForgeryToken()
 
                             <button type="submit"
