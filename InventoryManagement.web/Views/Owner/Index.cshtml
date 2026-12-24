@@ -1,0 +1,63 @@
+
+@{
+    ViewData["Title"] = "Owner Dashboard";
+}
+
+<div class="container mt-5">
+
+    <h2 class="mb-2">Owner Dashboard</h2>
+
+    <p class="text-muted">
+        Manage your inventory, products, categories and transactions.
+    </p>
+
+    <div class="row mt-4">
+
+        <div class="col-md-4 mb-3">
+            <div class="card shadow-sm h-100">
+                <div class="card-body">
+                    <h5>Products</h5>
+                    <p>Manage your products and inventory.</p>
+
+                    <a asp-controller="Owner"
+                       asp-action="GetAllProducts"
+                       class="btn btn-primary">
+                        Manage Products
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4 mb-3">
+            <div class="card shadow-sm h-100">
+                <div class="card-body">
+                    <h5>Categories</h5>
+                    <p>Manage product categories.</p>
+
+                    <a asp-controller="Owner"
+                       asp-action="GetAllCategories"
+                       class="btn btn-primary">
+                        Manage Categories
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4 mb-3">
+            <div class="card shadow-sm h-100">
+                <div class="card-body">
+                    <h5>Add Product</h5>
+                    <p>Add new products to your inventory.</p>
+
+                    <a asp-controller="Owner"
+                       asp-action="AddProduct"
+                       class="btn btn-primary">
+                        Add Product
+                    </a>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+</div>

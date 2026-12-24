@@ -1,0 +1,52 @@
+
+@model IEnumerable<InventoryManagement.web.Models.Product>
+
+@{
+    ViewData["Title"] = "Browse Products";
+}
+
+<div class="container mt-4">
+
+    <h2 class="mb-4">Browse Products</h2>
+
+    <div class="row">
+        @foreach (var product in Model)
+        {
+            <div class="col-md-4 mb-4">
+
+                <div class="card h-100 shadow-sm">
+
+                    <div class="card-body">
+                        <h5 class="card-title">@product.Name</h5>
+
+                        <p>
+                            Category: @(product.Category?.Name ?? "N/A")
+                        </p>
+
+                        <p>Company: @product.Company</p>
+
+                        <h5 class="text-primary">
+                            @product.Price.ToString("N2")
+                        </h5>
+
+                        <p class="text-success">
+                            In Stock: @product.StockQuantity
+                        </p>
+                    </div>
+
+                    <div class="card-footer">
+                        <a asp-controller="Customer"
+                           asp-action="GetProductById"
+                           asp-route-id="@product.Id"
+                           class="btn btn-primary w-100">
+                            View Details
+                        </a>
+                    </div>
+
+                </div>
+
+            </div>
+        }
+    </div>
+
+</div>

@@ -1,0 +1,141 @@
+
+@model IEnumerable<InventoryManagement.web.Models.Product>
+
+@{
+    ViewData["Title"] = "My Products";
+}
+
+<div class="container mt-4">
+
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h2>My Products</h2>
+
+        <a asp-controller="Owner"
+           asp-action="AddProduct"
+           class="btn btn-primary">
+            Add Product
+        </a>
+    </div>
+
+    @if (TempData["Error"] != null)
+    {
+        <div class="alert alert-danger">
+            @TempData["Error"]
+        </div>
+    }
+
+    @if (TempData["Success"] != null)
+    {
+        <div class="alert alert-success">
+            @TempData["Success"]
+        </div>
+    }
+
+    <div class="table-responsive">
+        <table class="table table-bordered table-striped">
+            <thead class="table-dark">
+                <tr>
+                    <th>ID</th>
+                    <th>Name</th>
+                    <th>Category</th>
+                    <th>Company</th>
+                    <th>Price</th>
+                    <th>Stock Quantity</th>
+                    <th>Transaction Time</th>
+                    <th>Product Owner</th>
+                    <th>Actions</th>
+                    <th>Stock Management</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                @foreach (var product in Model)
+                {
+                    <tr>
+                        <td>@product.Id</td>
+                        <td>@product.Name</td>
+                        <td>@product.Category?.Name</td>
+                        <td>@product.Company</td>
+                        <td>@product.Price.ToString("N2")</td>
+                        <td>@product.StockQuantity</td>
+                        <td>@product.TransactionTime</td>
+                        <td>@product.OwnerId</td>
+
+                        <td>
+                            <div class="d-flex flex-column gap-2">
+
+                                <a asp-controller="Owner"
+                                   asp-action="GetProductById"
+                                   asp-route-id="@product.Id"
+                                   class="btn btn-info btn-sm">
+                                    Details
+                                </a>
+
+                                <a asp-controller="Owner"
+                                   asp-action="UpdateProduct"
+                                   asp-route-id="@product.Id"
+                                   class="btn btn-warning btn-sm">
+                                    Edit
+                                </a>
+
+                                <a asp-controller="Transaction"
+                                   asp-action="ViewTransactionHistory"
+                                   asp-route-productId="@product.Id"
+                                   class="btn btn-secondary btn-sm">
+                                    Transaction History
+                                </a>
+
+                                <form asp-controller="Owner"
+                                      asp-action="DeleteProduct"
+                                      asp-route-id="@product.Id"
+                                      method="post">
+
+                                    @Html.AntiForgeryToken()
+
+                                    <button type="submit"
+                                            class="btn btn-danger btn-sm w-100"
+                                            onclick="return confirm('Are you sure you want to delete this product?');">
+                                        Delete
+                                    </button>
+                                </form>
+                            </div>
+                        </td>
+
+                        <td>
+                            <form asp-controller="Owner"
+                                  asp-action="UpdateStock"
+                                  method="post">
+
+                                @Html.AntiForgeryToken()
+
+                                <input type="hidden"
+                                       name="productId"
+                                       value="@product.Id" />
+
+                                <input type="number"
+                                       name="qty"
+                                       min="1"
+                                       required
+                                       class="form-control mb-2"
+                                       placeholder="Quantity" />
+
+                                <select name="operation"
+                                        class="form-select mb-2">
+
+                                    <option value="Buy">Stock In</option>
+                                    <option value="Sell">Stock Out</option>
+
+                                </select>
+
+                                <button type="submit"
+                                        class="btn btn-success btn-sm w-100">
+                                    Update Stock
+                                </button>
+                            </form>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

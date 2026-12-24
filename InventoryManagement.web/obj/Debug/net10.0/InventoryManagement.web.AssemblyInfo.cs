@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("InventoryManagement.web")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+f4cbe1bb631a2bb2e57c5d9844f5ce2f31a59d78")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+83959175cca585d732e436a74f5d05ceeb4c4cb6")]
 [assembly: System.Reflection.AssemblyProductAttribute("InventoryManagement.web")]
 [assembly: System.Reflection.AssemblyTitleAttribute("InventoryManagement.web")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

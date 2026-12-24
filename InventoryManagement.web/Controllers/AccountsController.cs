@@ -128,6 +128,7 @@ public class AccountController : Controller
         var claims = new List<Claim>
         {
             new Claim(ClaimTypes.NameIdentifier, user.Id.ToString()),
+            new Claim(ClaimTypes.Role, user.Role.ToString()),
             new Claim(ClaimTypes.Name, user.Name),
             new Claim(ClaimTypes.Email, user.Email)
         };
@@ -154,8 +155,13 @@ public class AccountController : Controller
             return Redirect(returnUrl);
         }
 
-        return RedirectToAction("Index", "Home");
-    }
+        return user.Role switch
+        {
+            UserRole.Owner => RedirectToAction("Index", "Owner"),
+            UserRole.Customer => RedirectToAction("Index", "Customer"),
+            _ => Forbid()
+        };   
+         }
 
     // POST: /Account/Logout
     [Authorize]
