@@ -25,4 +25,7 @@ public class Product
 
     public int? OwnerId{get;set;}
     public User? Owner{get;set;}
+
+    public ICollection<Cart> Carts{get;set;}=new List<Cart>();
+
 }

@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("SysDesignLearning")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+1d45cb7d55a17a259205200c4c4615dc2af5fc4b")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+3d18c678100a85e4776a3e6ce82900dafec81817")]
 [assembly: System.Reflection.AssemblyProductAttribute("SysDesignLearning")]
 [assembly: System.Reflection.AssemblyTitleAttribute("SysDesignLearning")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

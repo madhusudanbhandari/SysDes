@@ -10,4 +10,6 @@ public class User
 
     public ICollection<Purchase> Purchases { get; set; } = new List<Purchase>();
     public ICollection<Product> Products { get; set; } = new List<Product>();
+    public ICollection<Cart> Carts{get;set;}=new List<Cart>();
+
 }

@@ -18,6 +18,8 @@ public class ApplicationDbContext : DbContext
     public DbSet<Transaction> Transactions{get;set;}
     public DbSet<Purchase> Purchases{get;set;}
 
+    public DbSet<Cart> Carts{get;set;}
+
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
         base.OnModelCreating(modelBuilder);
